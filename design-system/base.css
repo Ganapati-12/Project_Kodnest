@@ -1,0 +1,30 @@
+/**
+ * KodNest Premium Build System — Base
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--kn-bg);
+  color: var(--kn-text);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-line-height-body);
+}
+
+.kn-heading-1 {
+  font-family: var(--kn-font-serif);
+  font-size: var(--kn-heading-size-1);
+  font-weight: 600;
+  letter-spacing: var(--kn-letter-spacing-heading);
+  line-height: var(--kn-line-height-tight);
+  margin: 0 0 var(--kn-space-2) 0;
+}
+
+.kn-body-lg {
+  font-size: var(--kn-body-size-lg);
+  line-height: var(--kn-line-height-loose);
+  max-width: var(--kn-text-max-width);
+}
+
+.kn-opacity-70 { opacity: 0.7; }

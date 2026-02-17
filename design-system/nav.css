@@ -1,0 +1,133 @@
+/**
+ * KodNest Premium Build System — Navigation
+ */
+.kn-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kn-bg);
+}
+
+.kn-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-4);
+  padding: var(--kn-space-2) var(--kn-space-4);
+  border-bottom: var(--kn-border-width) solid var(--kn-border-color);
+  background: var(--kn-bg);
+}
+
+.kn-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.kn-nav__item { display: flex; align-items: center; }
+
+.kn-nav__link {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  color: var(--kn-text);
+  text-decoration: none;
+  padding: var(--kn-space-1) 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--kn-transition), color var(--kn-transition);
+  opacity: 0.8;
+}
+
+.kn-nav__link:hover { opacity: 1; }
+
+.kn-nav__link--active {
+  color: var(--kn-accent);
+  border-bottom-color: var(--kn-accent);
+  opacity: 1;
+}
+
+.kn-nav__toggle {
+  display: none;
+  background: transparent;
+  border: var(--kn-border-width) solid var(--kn-border-color);
+  border-radius: var(--kn-border-radius);
+  padding: var(--kn-space-1);
+  cursor: pointer;
+  transition: border-color var(--kn-transition), background-color var(--kn-transition);
+}
+
+.kn-nav__toggle:hover {
+  border-color: var(--kn-text);
+  background: rgba(17, 17, 17, 0.04);
+}
+
+.kn-nav__toggle-icon {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--kn-text);
+  position: relative;
+}
+
+.kn-nav__toggle-icon::before,
+.kn-nav__toggle-icon::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--kn-text);
+  position: absolute;
+  left: 0;
+  transition: transform var(--kn-transition), top var(--kn-transition);
+}
+
+.kn-nav__toggle-icon::before { top: -6px; }
+.kn-nav__toggle-icon::after { top: 6px; }
+
+.kn-nav__toggle--open .kn-nav__toggle-icon { background: transparent; }
+.kn-nav__toggle--open .kn-nav__toggle-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.kn-nav__toggle--open .kn-nav__toggle-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.kn-main-content {
+  flex: 1;
+  padding: var(--kn-space-5) var(--kn-space-4);
+  overflow: auto;
+}
+
+.kn-page-content {
+  max-width: var(--kn-text-max-width);
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .kn-nav {
+    flex-wrap: wrap;
+  }
+  .kn-nav__toggle { display: block; }
+  .kn-nav__list {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: var(--kn-space-2);
+    padding-top: var(--kn-space-2);
+    border-top: var(--kn-border-width) solid var(--kn-border-color);
+    margin-top: var(--kn-space-2);
+  }
+  .kn-nav__list--open { display: flex; }
+  .kn-nav__item { width: 100%; }
+  .kn-nav__link {
+    display: block;
+    width: 100%;
+    padding: var(--kn-space-1) 0;
+  }
+}
